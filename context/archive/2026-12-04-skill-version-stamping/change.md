@@ -4,10 +4,10 @@ title: Stamp the released version into every skill's frontmatter
 type: feature
 effort: null
 slice: null
-status: planned
+status: archived
 created: 2026-12-04
 updated: 2026-12-04
-archived_at: null
+archived_at: 2026-12-04
 ---
 
 ## Notes

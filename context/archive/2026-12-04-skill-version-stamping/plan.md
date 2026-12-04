@@ -81,23 +81,23 @@ Tests: `npm run lint:skills` on the full tree, and `npx changeset status` shows 
 
 ### Phase 1: Stamp script + lint guard (tracer)
 #### Automated
-- [ ] 1.1 `scripts/stamp-skill-versions.mjs` added; `stamp:skills` npm script added
-- [ ] 1.2 All 21 `SKILL.md` stamped `metadata.version: "1.7.0"`; a second run of the script leaves no diff
-- [ ] 1.3 `lint-skills.mjs` checks for a missing or mismatched `metadata.version`; `npm run lint:skills` passes
-- [ ] 1.4 Negative: a hand-edited version on one skill makes `npm run lint:skills` fail, naming that skill (edit reverted afterwards)
+- [x] 1.1 `scripts/stamp-skill-versions.mjs` added; `stamp:skills` npm script added — 6ff8164
+- [x] 1.2 All 21 `SKILL.md` stamped `metadata.version: "1.7.0"`; a second run of the script leaves no diff — 6ff8164
+- [x] 1.3 `lint-skills.mjs` checks for a missing or mismatched `metadata.version`; `npm run lint:skills` passes — 6ff8164
+- [x] 1.4 Negative: a hand-edited version on one skill makes `npm run lint:skills` fail, naming that skill (edit reverted afterwards) — 6ff8164
 
 ### Phase 2: Release wiring + CI exemption
 #### Automated
-- [ ] 2.1 `release:version` npm script added; `release.yml` `version:` points at it
-- [ ] 2.2 `ci.yml` `check-changeset` exits early for `changeset-release/*` head branches
+- [x] 2.1 `release:version` npm script added; `release.yml` `version:` points at it — b70ecfc
+- [x] 2.2 `ci.yml` `check-changeset` exits early for `changeset-release/*` head branches — b70ecfc
 #### Manual
-- [ ] 2.3 (agent-runnable) Dry run in a scratch worktree with a throwaway patch changeset: `package.json` reads `1.7.1`, all `SKILL.md` files read `"1.7.1"`, and lint passes; worktree removed
+- [x] 2.3 (agent-runnable) Dry run in a scratch worktree with a throwaway patch changeset: `package.json` reads `1.7.1`, all `SKILL.md` files read `"1.7.1"`, and lint passes; worktree removed — b70ecfc
 
 ### Phase 3: Docs + changeset
 #### Automated
-- [ ] 3.1 README `## Update` "Installed version" note and `## Contributing` stamp line added
-- [ ] 3.2 CLAUDE.md `## Versioning` updated (automatic stamping, `stamp:skills` for new skills, gate exemption)
-- [ ] 3.3 Patch changeset added; `npx changeset status` shows a patch bump
-- [ ] 3.4 Full `npm run lint:skills` passes
+- [x] 3.1 README `## Update` "Installed version" note and `## Contributing` stamp line added — 289f049
+- [x] 3.2 CLAUDE.md `## Versioning` updated (automatic stamping, `stamp:skills` for new skills, gate exemption) — 289f049
+- [x] 3.3 Patch changeset added; `npx changeset status` shows a patch bump — 289f049
+- [x] 3.4 Full `npm run lint:skills` passes — 289f049
 #### Manual
-- [ ] 3.5 (user-only) After merge, the Version Packages PR bumps to `1.7.1` with every `SKILL.md` restamped, its CI passes (gate skipped, lint green), and the merged release tags `v1.7.1`
+- [x] 3.5 (user-only) After merge, the Version Packages PR bumps to `1.7.1` with every `SKILL.md` restamped, its CI passes (gate skipped, lint green), and the merged release tags `v1.7.1` — ticked on say-so (user accepted the 2.3 trial release as evidence; real release confirmed post-merge)
