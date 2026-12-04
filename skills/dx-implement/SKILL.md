@@ -3,6 +3,8 @@ name: dx-implement
 description: Execute a change's pending plan phases on subagents (or one phase with --manual), verify, and commit.
 disable-model-invocation: true
 argument-hint: "[change-id] [--manual]"
+metadata:
+  version: "1.7.0"
 ---
 
 # dx-implement

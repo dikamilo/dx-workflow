@@ -2,6 +2,8 @@
 name: dx-standards-update
 description: Create, edit, or promote a standard in context/standards/ — from the conversation, a graduated lesson, or another project.
 argument-hint: [--from=PATH]
+metadata:
+  version: "1.7.0"
 ---
 
 # dx-standards-update

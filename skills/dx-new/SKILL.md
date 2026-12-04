@@ -2,6 +2,8 @@
 name: dx-new
 description: Start a new piece of work — creates a change or an effort and points you at the next step.
 argument-hint: "[idea or effort/slice] [brief...]"
+metadata:
+  version: "1.7.0"
 ---
 
 # dx-new — the entry point and router

@@ -1,6 +1,8 @@
 ---
 name: dx-domain
 description: Actively sharpen the ubiquitous language in foundation/glossary.md. Fire the instant a domain term clashes with an existing definition, is vague or overloaded (an "account" that might be a Customer or a User), or finally gets pinned down — mid-task, not only when asked. Capture or correct the term, then hand back to the interrupted work.
+metadata:
+  version: "1.7.0"
 ---
 
 # dx-domain

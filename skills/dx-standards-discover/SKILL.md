@@ -3,6 +3,8 @@ name: dx-standards-discover
 description: Mine the project's real conventions from tooling, code, and docs and write them into the standards layer.
 disable-model-invocation: true
 argument-hint: [--from=PATH]
+metadata:
+  version: "1.7.0"
 ---
 
 # dx-standards-discover

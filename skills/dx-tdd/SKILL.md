@@ -3,6 +3,8 @@ name: dx-tdd
 description: Execute the next pending phase of a change's plan test-first — red, green, refactor — and commit.
 disable-model-invocation: true
 argument-hint: [change-id]
+metadata:
+  version: "1.7.0"
 ---
 
 # dx-tdd

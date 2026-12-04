@@ -3,6 +3,8 @@ name: dx-domain-discover
 description: Mine a brownfield codebase for its domain vocabulary and seed the project glossary.
 disable-model-invocation: true
 argument-hint: [module or path]
+metadata:
+  version: "1.7.0"
 ---
 
 # dx-domain-discover

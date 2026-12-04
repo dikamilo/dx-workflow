@@ -3,6 +3,8 @@ name: dx-review
 description: Run a review defined by a Policy in context/config/review-policies/ on a change or effort, and report.
 disable-model-invocation: true
 argument-hint: "<policy-id> [container-id | paths…] [instructions…]"
+metadata:
+  version: "1.7.0"
 ---
 
 # dx-review

@@ -1,6 +1,8 @@
 #!/usr/bin/env node
 // Mechanical enforcement of CLAUDE.md's "Authoring rules" over skills/dx-*.
 // See context/standards/global/skill-authoring.md for the rules this checks.
+// Checks: 1-3 frontmatter shape, description quoting, body size; 4 dx-references topics;
+// 5 docs-sync; 6 metadata.version matches package.json (fix: npm run stamp:skills).
 
 import { readdirSync, readFileSync, existsSync } from "node:fs";
 import { fileURLToPath } from "node:url";
@@ -10,6 +12,8 @@ const ROOT = dirname(dirname(fileURLToPath(import.meta.url)));
 const SKILLS_DIR = join(ROOT, "skills");
 const DOCS_FILE = join(ROOT, "docs/reference/skills.md");
 const REFERENCES_DIR = join(SKILLS_DIR, "dx-references/references");
+
+const PKG_VERSION = JSON.parse(readFileSync(join(ROOT, "package.json"), "utf8")).version;
 
 let failed = false;
 
@@ -51,7 +55,7 @@ const referenceTopics = new Set(
     .map((f) => f.replace(/\.md$/, ""))
 );
 
-// Checks 1-3: frontmatter shape, description quoting, body size (advisory).
+// Checks 1-3 (+6): frontmatter shape, description quoting, body size (advisory), metadata.version.
 const bodySizes = [];
 for (const name of skillNames) {
   const skillPath = join(SKILLS_DIR, name, "SKILL.md");
@@ -82,6 +86,22 @@ for (const name of skillNames) {
 
   if ("disable-model-invocation" in fields && "user-invocable" in fields) {
     fail(`${loc}: sets both 'disable-model-invocation' and 'user-invocable' — pick one shape`);
+  }
+
+  // Check 6: `metadata:` block with an indented `version:` equal to package.json's version.
+  const fmLines = text.split("\n").slice(1, text.split("\n").indexOf("---", 1));
+  const metaIdx = fmLines.findIndex((l) => l.trimEnd() === "metadata:");
+  const versionLine =
+    metaIdx === -1
+      ? undefined
+      : fmLines.slice(metaIdx + 1).find((l, i, arr) => /^\s+version:/.test(l) && arr.slice(0, i).every((p) => /^\s/.test(p)));
+  if (!versionLine) {
+    fail(`${loc}: missing metadata.version (expected "${PKG_VERSION}") — run npm run stamp:skills`);
+  } else {
+    const value = versionLine.split(":")[1].trim().replace(/^["']|["']$/g, "");
+    if (value !== PKG_VERSION) {
+      fail(`${loc}: metadata.version "${value}" does not match package.json version "${PKG_VERSION}" — run npm run stamp:skills`);
+    }
   }
 
   const bodyText = body.join("\n").trim();
