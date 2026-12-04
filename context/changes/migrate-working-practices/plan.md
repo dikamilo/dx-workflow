@@ -120,37 +120,38 @@ User cases (`frame.md` 1–7): the repo's only test setup for skills is `npm run
 
 ### Phase 1: Default Workflow Practices written on a fresh init (tracer)
 #### Automated
-- [ ] 1.1 (isolated) `skills/dx-init/assets/workflow-practices.md` exists with rules 2, 3, 4, 5, 6a, 11 and the tier table; grep confirms no `playwright`, `i18n` or rollback text
-- [ ] 1.2 (isolated) `npm run lint:skills` passes
+- [x] 1.1 (isolated) `skills/dx-init/assets/workflow-practices.md` exists with rules 2, 3, 4, 5, 6a, 11 and the tier table; grep confirms no `playwright`, `i18n` or rollback text — 7848fe4
+- [x] 1.2 (isolated) `npm run lint:skills` passes — 7848fe4
 #### Manual
-- [ ] 1.3 (agent-runnable) Sandbox `/dx-init` in a fresh temp repo with scripted answers (accept the default for two tiers, enter a non-Claude model for one): the block holds the defaults and the chosen table, and the status line reports it
-- [ ] 1.4 (agent-runnable) Sandbox `/dx-init` re-run on that repo: the block is byte-identical and there's no second block
+- [x] 1.3 (agent-runnable) Sandbox `/dx-init` in a fresh temp repo with scripted answers (accept the default for two tiers, enter a non-Claude model for one): the block holds the defaults and the chosen table, and the status line reports it — 7848fe4
+- [x] 1.4 (agent-runnable) Sandbox `/dx-init` re-run on that repo: the block is byte-identical and there's no second block — 7848fe4
 
 ### Phase 2: Re-run compares Workflow Practices by meaning
 #### Automated
-- [ ] 2.1 (isolated) `npm run lint:skills` passes
+- [x] 2.1 (isolated) `npm run lint:skills` passes — 91d55a9
 #### Manual
-- [ ] 2.2 (agent-runnable) Sandbox re-run on a block with one rule reworded (same meaning), one rule's meaning changed, one rule deleted, a custom table and one added line: the drift table shows `changed`, `missing`, `custom` and `project addition, kept`, the reworded rule doesn't appear, and choosing "keep all" writes nothing
-- [ ] 2.3 (agent-runnable) Sandbox re-run on today's one-line block: every rule is reported `missing` and the model interview runs; "adopt all" writes the full block once
-- [ ] 2.4 (agent-runnable) Sandbox re-run on a block matching the defaults: reports a match, the file is byte-identical
+- [x] 2.2 (agent-runnable) Sandbox re-run on a block with one rule reworded (same meaning), one rule's meaning changed, one rule deleted, a custom table and one added line: the drift table shows `changed`, `missing`, `custom` and `project addition, kept`, the reworded rule doesn't appear, and choosing "keep all" writes nothing — 91d55a9
+- [x] 2.3 (agent-runnable) Sandbox re-run on today's one-line block: every rule is reported `missing` and the model interview runs; "adopt all" writes the full block once — 91d55a9
+- [x] 2.4 (agent-runnable) Sandbox re-run on a block matching the defaults: reports a match, the file is byte-identical — 91d55a9
 
 ### Phase 3: Plan and implement follow the moved rules
 #### Automated
-- [ ] 3.1 (isolated) `npm run lint:skills` passes
-- [ ] 3.2 (isolated) grep: `progress-format.md` states the final-phase `(user-only)` rule and the smoke-check rule; `dx-implement/SKILL.md` names the verifier subagent, `--ff-only` handover and ancestry Finish, and points at `/dx-plan` on a sideways phase; `dx-plan/SKILL.md` has revise mode
+- [x] 3.1 (isolated) `npm run lint:skills` passes — 66fd3ff
+- [x] 3.2 (isolated) grep: `progress-format.md` states the final-phase `(user-only)` rule and the smoke-check rule; `dx-implement/SKILL.md` names the verifier subagent, `--ff-only` handover and ancestry Finish, and points at `/dx-plan` on a sideways phase; `dx-plan/SKILL.md` has revise mode — 66fd3ff
 #### Manual
-- [ ] 3.3 (agent-runnable) Sandbox `/dx-plan` on a toy change with a UI flow: every `(user-only)` row lands in the final phase, and UI checks are smoke-level `(agent-runnable)` rows
-- [ ] 3.4 (agent-runnable) Sandbox `/dx-plan` re-run on a plan with ticked rows: landed rows are untouched and unrenumbered, and only pending phases change
+- [x] 3.3 (agent-runnable) Sandbox `/dx-plan` on a toy change with a UI flow: every `(user-only)` row lands in the final phase, and UI checks are smoke-level `(agent-runnable)` rows — 66fd3ff
+- [x] 3.4 (agent-runnable) Sandbox `/dx-plan` re-run on a plan with ticked rows: landed rows are untouched and unrenumbered, and only pending phases change — 66fd3ff
 
 ### Phase 4: Integration
 #### Automated
-- [ ] 4.1 (integrated) `npm run lint:skills` passes on the merged tree
-- [ ] 4.2 (integrated) Read-through of `dx-init`, `dx-plan`, `dx-implement` and `progress-format` together: the term **Workflow Practices** is used consistently, and no rule appears both in the asset and in a skill
+- [x] 4.1 (integrated) `npm run lint:skills` passes on the merged tree
+- [x] 4.2 (integrated) Read-through of `dx-init`, `dx-plan`, `dx-implement` and `progress-format` together: the term **Workflow Practices** is used consistently, and no rule appears both in the asset and in a skill
 
 ### Phase 5: DESIGN.md, docs and changeset
 #### Automated
-- [ ] 5.1 `npm run lint:skills` passes (full run)
-- [ ] 5.2 grep: no remaining "one-line pointer" or "replaces the block in place" in `DESIGN.md` or `docs/`; `docs/explanation/workflow-practices.md` exists and `docs/README.md` links it; a `.changeset/*.md` names this change
+- [x] 5.1 `npm run lint:skills` passes (full run) — b44f434
+- [x] 5.2 grep: no remaining "one-line pointer" or "replaces the block in place" in `DESIGN.md` or `docs/`; `docs/explanation/workflow-practices.md` exists and `docs/README.md` links it; a `.changeset/*.md` names this change — b44f434
+- [x] 5.5 Follow-up from the 5.3 live run: the dx-init model interview offers ≥2 options per tier and never fills a cell unasked; `npm run lint:skills` passes — 40140c9
 #### Manual
-- [ ] 5.3 (user-only) Live `/dx-init` re-run in a real project with an edited block (e.g. the source project): push back during the drift question, and confirm that the report is right and nothing is written without a yes
-- [ ] 5.4 (user-only) Read the new Workflow Practices block and `docs/explanation/workflow-practices.md`, and confirm that each one-liner earns its always-on cost
+- [x] 5.3 (user-only) Live `/dx-init` re-run in a real project with an edited block (e.g. the source project): push back during the drift question, and confirm that the report is right and nothing is written without a yes — ticked on say-so
+- [x] 5.4 (user-only) Read the new Workflow Practices block and `docs/explanation/workflow-practices.md`, and confirm that each one-liner earns its always-on cost — ticked on say-so
