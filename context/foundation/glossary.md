@@ -28,6 +28,8 @@
 
 **Lesson**: An append-only record of scar tissue ("this broke") or a load-bearing decision ("we chose X over Y because Z"); recurring Lessons graduate into a Standard. _Avoid_: Standard (prescriptive, not cautionary/decisional), ADR (a decision-with-rationale is a Lesson here, not a separate register).
 
+**Workflow Practices**: The shipped default rules for how an agent works in the dx workflow, always loaded from a project's agent instructions file and editable by the project; a project's own agent rules sit beside them, not inside. _Avoid_: Standard (a rule about code, matched into a Plan only when relevant), Lesson, Working practices.
+
 **Glossary**: The ubiquitous-language document itself — domain terms and their definitions only, never a spec, rationale, or implementation detail. _Avoid_: Standard, Lesson.
 
 **Interview**: The one-question-at-a-time questioning discipline that walks a decision tree with concrete options until every branch resolves, used during Framing and solution design. _Avoid_: Form, batched questionnaire.
