@@ -245,10 +245,13 @@ out of the plan's question budget.
   tracked execution in a machine-managed status file. It doesn't. State you can read and edit by hand in
   the plan means there is one artifact to open, diff, and fix — and no second file to drift out of sync
   with reality. Resume and completion are *derived* by scanning the checkboxes, not maintained.
-- **No orchestrator runs the phases.** Nothing loops over the plan executing phases back to back. *You*
-  invoke `/dx-implement` (or `/dx-tdd`) once per phase, review, and decide when to run the next. The plan
-  is a document the implementer reads, not a program a scheduler runs. This is the same anti-ceremony rule
-  the whole workflow follows: skills print a `Next:` suggestion and stop.
+- **The plan is read, not scheduled.** By default `/dx-implement` runs every pending phase in one
+  invocation. It works in a coordinator worktree, takes phases in dependency order (a parallel group
+  runs concurrently), and stops at a red check or a `(user-only)` row. Its only state is the
+  `## Progress` checkboxes, so a stopped run resumes where they say. With `--manual` (and always with
+  `/dx-tdd`) you run one phase per invocation and decide when to run the next. Either way, the skill
+  stops at the plan's end and prints `Next:` rather than starting the review itself. That's the same
+  anti-ceremony rule the whole workflow follows.
 - **The `type` characteristics are encoded, not enforced by a runtime.** A defect's TDD gate or a
   migration's rollback phase is *text in the plan* that the implementer and reviewer honor — not a
   controller that intercepts execution. Fewer moving parts, and the plan stays a plain, readable file.
