@@ -4,10 +4,10 @@ title: Migrate field-tested working practices into the dx skills and the dx-init
 type: feature
 effort: null
 slice: null
-status: implemented
+status: archived
 created: 2026-12-04
 updated: 2026-12-04
-archived_at: null
+archived_at: 2026-12-04
 ---
 
 ## Notes
