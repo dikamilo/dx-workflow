@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # dx-init
 
-Set up the `context/` tree the dx- workflow reads and writes. **Idempotent by contract:** create what's missing, never touch what exists. Re-running is safe.
+Set up the `context/` tree the dx- workflow reads and writes. **Idempotent by contract:** create what's missing, never change what exists without a yes. Re-running is safe.
 
 ## Scaffold
 
@@ -37,7 +37,13 @@ Write to the project's root `AGENTS.md` when it exists and `CLAUDE.md` is absent
 ```
 
 - **No block yet:** interview for the model table first, one tier at a time, one question per tier asking its model and effort. Recommend the asset's value (the Claude Code default) and accept any model and effort string as given: the project may run another harness or provider, so name none beyond the recommendation. Then append the block, the asset copied verbatim except for the chosen Model and Effort cells.
-- **Block present:** leave it byte-for-byte as is. The project owns its Workflow Practices once written, so a re-run must not overwrite them. Never add a second block.
+- **Block present:** the project owns it now, so compare instead of overwriting. Compare its inner contents with the asset **by meaning**, one unit at a time: the heading, each preamble line, each rule bullet, and the model table as a whole. A unit reworded with the same meaning matches and goes unreported. Print one drift table of the rest:
+  - `changed`: the block's version means something else;
+  - `missing`: the block lacks it. The block carries no version, so a default never adopted, since removed, or new since the block was written all read as `missing`;
+  - `custom`: the model table differs. This is information, not drift: the table is the project's choice and is never offered for replacement (delete it and re-run to be interviewed again);
+  - `project addition, kept`: block content matching no default. Never delete or move it.
+
+  With no `changed` or `missing` row, report the match and write nothing. Otherwise ask one question: adopt every default, keep all of mine, or choose per row (then one question per `changed` or `missing` row). Write only the accepted rows, in the asset's words: a `changed` unit replaced in place, a `missing` one inserted at its asset position. Adopting a missing model table runs the interview above for its cells. Nothing is written without a yes, and never a second block.
 
 ## .gitignore
 
@@ -45,7 +51,7 @@ Ensure the project's `.gitignore` lists `.worktrees/` — where `/dx-implement` 
 
 ## Done when
 
-The tree above exists, the review Policy and template files are in place, the global standards are seeded (fresh context) or the user was asked about additions (existing context), the agent instructions file carries exactly one `dx:workflow` block (fresh: the Workflow Practices with the interviewed model table; present: untouched), and `.gitignore` ignores `.worktrees/`. Print a short created/present status per artifact, listing each review Policy and template file, the `.gitignore` entry, and the block with its target file (written, plus the chosen model and effort per tier, or present and left untouched), then:
+The tree above exists, the review Policy and template files are in place, the global standards are seeded (fresh context) or the user was asked about additions (existing context), the agent instructions file carries exactly one `dx:workflow` block (fresh: the Workflow Practices with the interviewed model table; present: compared with the defaults, with only the rows the user accepted written), and `.gitignore` ignores `.worktrees/`. Print a short created/present status per artifact, listing each review Policy and template file, the `.gitignore` entry, and the block with its target file (written, plus the chosen model and effort per tier; or present, with the drift rows adopted and kept, or a match), then:
 
 ```
 Next: /dx-new <idea>   — create a change or effort and start the workflow.
