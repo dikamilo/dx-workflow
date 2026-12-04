@@ -33,7 +33,7 @@ frontmatter always reflects where the change actually is.
 
 **Verify before you check a box.** Each phase carries `#### Automated` checks (tests, build, migration) and
 sometimes `#### Manual` checks. A `- [ ]` flips to `- [x]` **only** when its check genuinely passes.
-Each `#### Manual` row is labelled: the skill runs `(agent-runnable)` rows itself and ticks them on evidence, and stops at `(user-only)` rows for you (a bare say-so tick is recorded ` — ticked on say-so`). And critically — **fail loud**: if a check is red, missing, or
+Each `#### Manual` row is labelled: the skill runs `(agent-runnable)` rows itself and ticks them on evidence, and stops at `(user-only)` rows for you (a bare say-so tick is recorded ` — ticked on say-so`). A plan keeps every `(user-only)` row in its final phase, so a run waits on you once, at the end, not at every phase. In `/dx-implement` auto mode the checks are run by a separate verifier subagent, not by the agent that wrote the code, and at a `(user-only)` row your work branch is fast-forwarded in your main checkout so you run the app there (see [worktree isolation](worktree-isolation.md)). And critically — **fail loud**: if a check is red, missing, or
 skipped, the skill stops and reports. It never quietly marks a box done. A green Progress section means the
 work is really green.
 
@@ -67,7 +67,10 @@ One difference is the workspace. `/dx-implement` auto mode never works in your c
 ### `/dx-implement` — standard
 
 Straightforward. For the resumed phase: write the code, run the `#### Automated` checks, check the boxes that
-pass, commit. If reality contradicts the plan, it stops and asks rather than improvising silently. That's it.
+pass, commit. If the phase goes sideways (a plan assumption proves wrong, scope grows, fixes pile up), it
+**re-plans instead of pushing through**: it stops and points at `/dx-plan <change-id>`, which revises the
+existing plan, keeping landed rows and reworking only the pending phases. A plan that one-shots the phase
+costs less than a long fix-up. That's it.
 
 ### `/dx-tdd` — test-first
 

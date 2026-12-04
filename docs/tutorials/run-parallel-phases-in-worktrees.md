@@ -70,7 +70,9 @@ Your own checkout is untouched apart from `context/`. Keep editing there if you 
 
 ## Step 4 — See the group merge and the result
 
-When both `(isolated)` checks pass, the coordinator commits each phase, merges them back in dependency order, then runs the integration phase once on the merged tree. Subagent notes land in `context/changes/search-filters/handoff.md` as each one returns.
+As each phase's implementer returns, a separate verifier subagent re-runs that phase's `(isolated)` check in its worktree and reports the evidence. With both green, the coordinator ticks them, commits each phase, merges them back in dependency order, and has a verifier run the integration phase once on the merged tree. Subagent notes land in `context/changes/search-filters/handoff.md` as each one returns.
+
+If the plan had a `(user-only)` row in its final phase, the run would pause there before finishing: it fast-forwards `search-filters-work` in your own checkout (`git merge --ff-only search-filters-work--wt`) and asks you to run the app there, not from `.worktrees/`. Once you confirm, it carries on to Finish, and that earlier fast-forward doesn't trip it.
 
 On success the run fast-forwards your work branch, removes the `.worktrees/search-filters*` folders and the scratch branches, and prints:
 
@@ -93,7 +95,7 @@ Now the other path. Suppose the integration check goes red. The run stops and re
 
 > Check 3.1 is red. Worktrees `.worktrees/search-filters*` and the scratch branches are kept, boxes are unticked from 3.1 onward. Cause isn't obvious, so I'm handing this to `/dx-diagnose`.
 
-Everything is still there, so you can inspect the merged tree in `.worktrees/search-filters`. Fix the problem, then run the same command:
+Everything is still there, so you can inspect the merged tree in `.worktrees/search-filters`. Fix the problem, then run the same command (if the plan itself turned out wrong, revise it with `/dx-plan search-filters` first):
 
 ```text
 /dx-implement search-filters

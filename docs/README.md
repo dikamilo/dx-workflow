@@ -78,6 +78,7 @@ Conceptual background on how the workflow is designed and why.
 | [Handoff scaling](explanation/handoff-scaling.md) | Scaling plan questions to what upstream settled |
 | [Implement vs TDD](explanation/implement-vs-tdd.md) | The two implementer siblings |
 | [Worktree isolation](explanation/worktree-isolation.md) | Why auto mode runs in git worktrees, the `(isolated)`/`(integrated)` check split, and the in-repo `.worktrees/` trade-off |
+| [Workflow Practices](explanation/workflow-practices.md) | The always-on rules `/dx-init` writes, why so few, and how a re-run compares them with yours |
 | [Policy-driven review](explanation/policy-driven-review.md) | Why review criteria live in a Policy file you own, and the mechanism in `/dx-review` |
 
 ## Reference — *look it up*

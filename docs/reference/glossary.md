@@ -82,6 +82,8 @@ This glossary defines the vocabulary of the **dx- workflow itself** — the term
 
 **User-invoked skill** — a skill reachable only by typing its slash command; it contributes zero context load until called. Every dx- skill except the two model-invoked ones is user-invoked. See [skills reference](skills.md).
 
+**Workflow Practices** — the shipped default rules for how an agent works in the dx- workflow, written by `/dx-init` inside the managed `dx:workflow` block of your `AGENTS.md` or `CLAUDE.md` and so always loaded. They are short one-liners plus a subagent model table, and they are yours to edit; a re-run of `/dx-init` compares them with the current defaults by meaning and asks before writing. Your project's own agent rules sit beside them in a section outside the block, not inside. Not a **Standard** (a rule about code, matched into a plan only when relevant) and not a **Lesson**. See [workflow practices](../explanation/workflow-practices.md).
+
 ## Related
 
 - [Docs home](../README.md) — the map of the whole dx- documentation set.
