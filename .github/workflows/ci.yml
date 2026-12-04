@@ -35,7 +35,21 @@ jobs:
       - run: npm ci
 
       - name: Check for changeset on skills/ changes
+        env:
+          HEAD_REF: ${{ github.head_ref }}
+          HEAD_REPO: ${{ github.event.pull_request.head.repo.full_name }}
+          BASE_REPO: ${{ github.repository }}
         run: |
+          # Only the release bot's same-repo branch is exempt; a fork branch named changeset-release/* is not.
+          if [ "$HEAD_REPO" = "$BASE_REPO" ]; then
+            case "$HEAD_REF" in
+              changeset-release/*)
+                echo "Version Packages PR (changeset-release/*): skills are restamped by the release, no changeset expected."
+                exit 0
+                ;;
+            esac
+          fi
+
           git fetch origin "${{ github.base_ref }}"
           CHANGED_SKILLS=$(git diff --name-only "origin/${{ github.base_ref }}...HEAD" -- skills/)
           ADDED_CHANGESET=$(git diff --name-only --diff-filter=A "origin/${{ github.base_ref }}...HEAD" -- '.changeset/*.md')
