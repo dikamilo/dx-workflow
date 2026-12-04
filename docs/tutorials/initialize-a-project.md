@@ -25,8 +25,8 @@ Open Claude Code in your project and run:
 > always safe to re-run.
 >
 > On a fresh repo it has one thing to ask before it writes your agent instructions file: which model
-> and effort each tier of subagent work should use. One tier per question, with the Claude Code
-> default recommended:
+> and effort each tier of subagent work should use. One tier per question, each a real choice: the
+> Claude Code default recommended first, then a couple of alternatives from the same table:
 >
 > **Q1.** Decision-shaping work — the output shapes a decision: an open question, comparing
 > approaches, designing a module or plan. Which model and effort? Recommended: **Opus, high**.
@@ -42,8 +42,8 @@ Open Claude Code in your project and run:
 >
 > **You:** Haiku, medium
 >
-> Any model and effort string is accepted as given, so on another harness or provider you answer with
-> its model names instead. Then it prints something like:
+> You can also type any other model and effort, taken as given, so on another harness or provider you
+> answer with its model names instead. No cell is filled without your answer. Then it prints something like:
 >
 > ```text
 > context/foundation/                     created

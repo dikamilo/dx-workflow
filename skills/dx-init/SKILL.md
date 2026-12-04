@@ -36,7 +36,7 @@ Write to the project's root `AGENTS.md` when it exists and `CLAUDE.md` is absent
 <!-- dx:workflow:end -->
 ```
 
-- **No block yet:** interview for the model table first, one tier at a time, one question per tier asking its model and effort. Recommend the asset's value (the Claude Code default) and accept any model and effort string as given: the project may run another harness or provider, so name none beyond the recommendation. Then append the block, the asset copied verbatim except for the chosen Model and Effort cells.
+- **No block yet:** interview for the model table first, one question per tier asking its model and effort. Make each a real choice: the asset's value first as the recommendation (the Claude Code default), then two or three alternatives drawn from the table (a neighbouring tier's model, or the same model at another effort). Accept any other model and effort the user types, as given: the project may run another harness or provider. Never fill a cell the user wasn't asked about; if the question can't be asked, ask it in plain text. Then append the block, the asset copied verbatim except for the chosen Model and Effort cells.
 - **Block present:** the project owns it now, so compare instead of overwriting. Compare its inner contents with the asset **by meaning**, one unit at a time: the heading, each preamble line, each rule bullet, and the model table as a whole. A unit reworded with the same meaning matches and goes unreported. Print one drift table of the rest:
   - `changed`: the block's version means something else;
   - `missing`: the block lacks it. The block carries no version, so a default never adopted, since removed, or new since the block was written all read as `missing`;
