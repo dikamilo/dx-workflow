@@ -28,15 +28,16 @@ config/        review-policies/, templates/
 
 ## Agent instructions file
 
-Write to the project's root `AGENTS.md` when it exists and `CLAUDE.md` is absent or holds only a pointer to it (e.g. `@AGENTS.md`); otherwise write to `CLAUDE.md`, creating it if absent. Keep everything dx- owns inside one managed block, so later injections edit only that block and the rest of the file stays the user's:
+Write to the project's root `AGENTS.md` when it exists and `CLAUDE.md` is absent or holds only a pointer to it (e.g. `@AGENTS.md`); otherwise write to `CLAUDE.md`, creating it if absent. Keep everything dx- owns inside one managed block, so later injections edit only that block and the rest of the file stays the user's. The block holds the **Workflow Practices**, the always-loaded defaults in `${CLAUDE_SKILL_DIR}/assets/workflow-practices.md`:
 
 ```markdown
 <!-- dx:workflow:start -->
-This project uses the dx- SDLC framework; workflow state lives under `context/`.
+<contents of workflow-practices.md, model table as chosen>
 <!-- dx:workflow:end -->
 ```
 
-No block yet: append it. Block present: replace its contents in place, never add a second one.
+- **No block yet:** interview for the model table first, one tier at a time, one question per tier asking its model and effort. Recommend the asset's value (the Claude Code default) and accept any model and effort string as given: the project may run another harness or provider, so name none beyond the recommendation. Then append the block, the asset copied verbatim except for the chosen Model and Effort cells.
+- **Block present:** leave it byte-for-byte as is. The project owns its Workflow Practices once written, so a re-run must not overwrite them. Never add a second block.
 
 ## .gitignore
 
@@ -44,7 +45,7 @@ Ensure the project's `.gitignore` lists `.worktrees/` — where `/dx-implement` 
 
 ## Done when
 
-The tree above exists, the review Policy and template files are in place, the global standards are seeded (fresh context) or the user was asked about additions (existing context), the agent instructions file carries the managed `dx:workflow` block, and `.gitignore` ignores `.worktrees/`. Print a short created/present status per artifact, listing each review Policy and template file and the `.gitignore` entry, then:
+The tree above exists, the review Policy and template files are in place, the global standards are seeded (fresh context) or the user was asked about additions (existing context), the agent instructions file carries exactly one `dx:workflow` block (fresh: the Workflow Practices with the interviewed model table; present: untouched), and `.gitignore` ignores `.worktrees/`. Print a short created/present status per artifact, listing each review Policy and template file, the `.gitignore` entry, and the block with its target file (written, plus the chosen model and effort per tier, or present and left untouched), then:
 
 ```
 Next: /dx-new <idea>   — create a change or effort and start the workflow.
