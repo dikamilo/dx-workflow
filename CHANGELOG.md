@@ -1,5 +1,11 @@
 # dx-workflow
 
+## 1.7.1
+
+### Patch Changes
+
+- c4a023d: Every skill now records the release it shipped in as `metadata.version` in its `SKILL.md` frontmatter, so you can tell which version is installed. The version is stamped automatically during each release; a skill installed from a branch between releases shows the last released version.
+
 ## 1.7.0
 
 ### Minor Changes

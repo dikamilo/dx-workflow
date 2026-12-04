@@ -4,7 +4,7 @@ description: Think through a raw idea before committing to it — weigh alternat
 disable-model-invocation: true
 argument-hint: [idea or question]
 metadata:
-  version: "1.7.0"
+  version: "1.7.1"
 ---
 
 # dx-brainstorm

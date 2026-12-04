@@ -4,7 +4,7 @@ description: Decompose an effort into an ordered list of vertical slices and wri
 disable-model-invocation: true
 argument-hint: [effort-id]
 metadata:
-  version: "1.7.0"
+  version: "1.7.1"
 ---
 
 # dx-roadmap

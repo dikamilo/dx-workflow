@@ -4,7 +4,7 @@ description: Interview to settle the problem framing, alternatives, and user cas
 disable-model-invocation: true
 argument-hint: [change-id or effort-id]
 metadata:
-  version: "1.7.0"
+  version: "1.7.1"
 ---
 
 # dx-frame

@@ -4,7 +4,7 @@ description: Investigate one topic — codebase or external doc — and write it
 disable-model-invocation: true
 argument-hint: "[container-id topic [--url=…] [--kind=codebase|external]]"
 metadata:
-  version: "1.7.0"
+  version: "1.7.1"
 ---
 
 # dx-research

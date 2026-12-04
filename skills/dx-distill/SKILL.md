@@ -4,7 +4,7 @@ description: Run a discovery conversation and write a brief — the problem, the
 disable-model-invocation: true
 argument-hint: "[topic] [paths to any raw material] [--quick]"
 metadata:
-  version: "1.7.0"
+  version: "1.7.1"
 ---
 
 # dx-distill

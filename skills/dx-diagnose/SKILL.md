@@ -3,7 +3,7 @@ name: dx-diagnose
 description: Feedback-loop-first diagnosis for bugs and performance regressions. Use when something misbehaves (errors, crashes, hangs, wrong output), got slower or flaky, or regressed — or when the user asks to debug or find the root cause of a defect or perf problem.
 argument-hint: [symptom]
 metadata:
-  version: "1.7.0"
+  version: "1.7.1"
 ---
 
 # dx-diagnose

@@ -3,7 +3,7 @@ name: dx-lesson
 description: Record one finding — a warning or a decision-with-rationale — as an append-only entry in foundation/lessons.md.
 argument-hint: [the finding]
 metadata:
-  version: "1.7.0"
+  version: "1.7.1"
 ---
 
 # dx-lesson
