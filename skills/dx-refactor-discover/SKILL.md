@@ -4,7 +4,7 @@ description: Hunt the codebase for refactor opportunities, present them inline, 
 disable-model-invocation: true
 argument-hint: [area or path]
 metadata:
-  version: "1.7.0"
+  version: "1.7.1"
 ---
 
 # dx-refactor-discover

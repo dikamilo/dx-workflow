@@ -4,7 +4,7 @@ description: Run a review defined by a Policy in context/config/review-policies/
 disable-model-invocation: true
 argument-hint: "<policy-id> [container-id | paths…] [instructions…]"
 metadata:
-  version: "1.7.0"
+  version: "1.7.1"
 ---
 
 # dx-review

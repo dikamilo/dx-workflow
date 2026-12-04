@@ -3,7 +3,7 @@ name: dx-archive
 description: Archive a completed change or effort — move its folder to context/archive/ and stamp it archived.
 argument-hint: [change-id or effort-id]
 metadata:
-  version: "1.7.0"
+  version: "1.7.1"
 ---
 
 # dx-archive

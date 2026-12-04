@@ -4,7 +4,7 @@ description: Triage findings from a review report and apply the fixes you choose
 disable-model-invocation: true
 argument-hint: "<container-id> [policy-id]"
 metadata:
-  version: "1.7.0"
+  version: "1.7.1"
 ---
 
 # dx-review-triage

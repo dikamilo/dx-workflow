@@ -4,7 +4,7 @@ description: Execute the next pending phase of a change's plan test-first — re
 disable-model-invocation: true
 argument-hint: [change-id]
 metadata:
-  version: "1.7.0"
+  version: "1.7.1"
 ---
 
 # dx-tdd

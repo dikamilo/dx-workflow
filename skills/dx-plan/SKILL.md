@@ -4,7 +4,7 @@ description: Interview and write plan.md for a change — matches standards, sur
 disable-model-invocation: true
 argument-hint: [change-id]
 metadata:
-  version: "1.7.0"
+  version: "1.7.1"
 ---
 
 # dx-plan

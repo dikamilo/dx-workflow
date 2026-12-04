@@ -3,7 +3,7 @@ name: dx-init
 description: Scaffold the dx- SDLC state tree (context/) in this project and seed the baseline standards and review Policies.
 disable-model-invocation: true
 metadata:
-  version: "1.7.0"
+  version: "1.7.1"
 ---
 
 # dx-init

@@ -4,7 +4,7 @@ description: Mine a brownfield codebase for its domain vocabulary and seed the p
 disable-model-invocation: true
 argument-hint: [module or path]
 metadata:
-  version: "1.7.0"
+  version: "1.7.1"
 ---
 
 # dx-domain-discover

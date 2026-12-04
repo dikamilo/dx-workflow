@@ -5,7 +5,7 @@ user-invocable: false
 arguments: topics
 argument-hint: "[topic...]"
 metadata:
-  version: "1.7.0"
+  version: "1.7.1"
 ---
 
 Topics: $ARGUMENTS (space-separated). Read `${CLAUDE_SKILL_DIR}/references/<topic>.md` for every topic, in one call, and use their contents to complete the current task. A topic already loaded earlier in this session is not re-read — reuse it.

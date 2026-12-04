@@ -4,7 +4,7 @@ description: Execute a change's pending plan phases on subagents (or one phase w
 disable-model-invocation: true
 argument-hint: "[change-id] [--manual]"
 metadata:
-  version: "1.7.0"
+  version: "1.7.1"
 ---
 
 # dx-implement

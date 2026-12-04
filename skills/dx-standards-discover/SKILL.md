@@ -4,7 +4,7 @@ description: Mine the project's real conventions from tooling, code, and docs an
 disable-model-invocation: true
 argument-hint: [--from=PATH]
 metadata:
-  version: "1.7.0"
+  version: "1.7.1"
 ---
 
 # dx-standards-discover
