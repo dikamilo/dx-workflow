@@ -44,6 +44,18 @@ npx skills update -g -y      # skip confirmation prompts
 
 The CLI compares each installed skill against its source repo and reinstalls the ones that changed. It reads the lockfile written at install time, so it only knows about skills installed through `npx skills add` (or `npm run install-skills`).
 
+### Installed version
+
+Each installed skill records the release it came from in its frontmatter:
+
+```
+grep -A1 '^metadata:' ~/.claude/skills/dx-plan/SKILL.md
+# metadata:
+#   version: "1.7.1"
+```
+
+That version matches the GitHub release tag `v<version>` and its entry in `CHANGELOG.md`. A skill installed from a branch between releases shows the last released version, so read it as "this release or later".
+
 ### Private forks
 
 Updating works the same for a private fork — the CLI uses whatever authentication you already have for the repo. Any one of these is enough:
@@ -57,3 +69,5 @@ If a skill is skipped with `Private or deleted repo`, its lockfile entry has no 
 ## Contributing
 
 PRs that touch `skills/` must include a changeset: run `npx changeset`, pick a bump type, write a summary, and commit the generated `.changeset/*.md` file alongside your change. CI checks for this on every PR touching `skills/` and fails if it's missing. Changes to `docs/` or other non-`skills/` paths (docs aren't installed via the CLI) don't need one.
+
+Skill versions are stamped automatically in the Version Packages release PR — never edit `metadata.version` by hand. A newly added skill needs `npm run stamp:skills` once; `npm run lint:skills` fails until it has a matching `metadata.version`.

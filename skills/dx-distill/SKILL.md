@@ -3,6 +3,8 @@ name: dx-distill
 description: Run a discovery conversation and write a brief — the problem, the evidence behind it, the scope, the decisions, and the next uncertainty to resolve.
 disable-model-invocation: true
 argument-hint: "[topic] [paths to any raw material] [--quick]"
+metadata:
+  version: "1.7.0"
 ---
 
 # dx-distill

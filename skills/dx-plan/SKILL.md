@@ -3,6 +3,8 @@ name: dx-plan
 description: Interview and write plan.md for a change — matches standards, surfaces priors, owns Progress.
 disable-model-invocation: true
 argument-hint: [change-id]
+metadata:
+  version: "1.7.0"
 ---
 
 # dx-plan

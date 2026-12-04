@@ -39,6 +39,8 @@ Any PR touching `skills/**` must carry a changeset per change/slice it contains 
 
 Merging to `main` runs the release job, which opens/updates a "Version Packages" PR bumping `package.json` and generating `CHANGELOG.md`; merging that PR is the actual version release. Turning the gate job into a required branch-protection check is a manual follow-up in GitHub Settings, not something this workflow configures.
 
+**Skill version stamping.** The release flow runs `npm run release:version` (`changeset version` + `scripts/stamp-skill-versions.mjs`), so the Version Packages PR restamps every skill's `metadata.version` to the new version and the tag lands on a commit that already carries it. Never hand-edit `metadata.version`. A new skill directory needs `npm run stamp:skills` once (`lint-skills` enforces a match with `package.json`). The `check-changeset` gate skips same-repo `changeset-release/*` branches, because that PR restamps `skills/**` without adding a changeset.
+
 See `DESIGN.md` §4 for the two-level model (effort ⊃ change) and the full skill lifecycle/entry shapes.
 
 <!-- dx:workflow:start -->

@@ -3,6 +3,8 @@ name: dx-roadmap
 description: Decompose an effort into an ordered list of vertical slices and write roadmap.md.
 disable-model-invocation: true
 argument-hint: [effort-id]
+metadata:
+  version: "1.7.0"
 ---
 
 # dx-roadmap

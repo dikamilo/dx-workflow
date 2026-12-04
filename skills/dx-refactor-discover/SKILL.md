@@ -3,6 +3,8 @@ name: dx-refactor-discover
 description: Hunt the codebase for refactor opportunities, present them inline, and promote the ones you pick into changes.
 disable-model-invocation: true
 argument-hint: [area or path]
+metadata:
+  version: "1.7.0"
 ---
 
 # dx-refactor-discover

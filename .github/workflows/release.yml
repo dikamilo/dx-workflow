@@ -25,7 +25,7 @@ jobs:
 
       - uses: changesets/action@v1
         with:
-          version: npx changeset version
+          version: npm run release:version
           publish: npx changeset tag
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

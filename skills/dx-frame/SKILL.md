@@ -3,6 +3,8 @@ name: dx-frame
 description: Interview to settle the problem framing, alternatives, and user cases for a change or effort before planning — writes frame.md. Run again on one of an effort's slices to add that slice's own user cases.
 disable-model-invocation: true
 argument-hint: [change-id or effort-id]
+metadata:
+  version: "1.7.0"
 ---
 
 # dx-frame

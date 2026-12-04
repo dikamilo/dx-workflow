@@ -11,7 +11,9 @@
   "scripts": {
     "list-skills": "npx skills add . --list",
     "install-skills": "npx skills add . -g -s '*' -a claude-code",
-    "lint:skills": "node scripts/lint-skills.mjs"
+    "lint:skills": "node scripts/lint-skills.mjs",
+    "stamp:skills": "node scripts/stamp-skill-versions.mjs",
+    "release:version": "changeset version && node scripts/stamp-skill-versions.mjs"
   },
   "devDependencies": {
     "@changesets/cli": "^2.31.1"
