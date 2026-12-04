@@ -141,6 +141,11 @@ The rules are few and exact:
   stored separately.
 - **`#### Automated` vs `#### Manual`.** Automated steps are agent-verifiable — a test passes, a build
   succeeds, a migration applies. Manual rows carry a label: `(agent-runnable)` rows the agent can drive and observe itself (a sandbox run, a CLI call) and ticks on evidence; `(user-only)` rows need a human's eyes — "copy reads well." `/dx-plan` pushes checks toward Automated, then `agent-runnable`, so the plan is verifiable end to end and `user-only` is left for what truly needs you. A `user-only` row ticked on your bare say-so is recorded ` — ticked on say-so`.
+- **`(user-only)` rows go last.** Every `(user-only)` row sits in the plan's final phase; earlier phases
+  carry only Automated and `(agent-runnable)` rows, so implementation never stalls mid-plan waiting on you.
+- **Agent UI checks are smoke checks.** An `(agent-runnable)` UI row is headless and basic: changed screens
+  render without errors, dialogs open, each check run once, no screenshot matrices. Judging how it looks is
+  a final-phase `(user-only)` row.
 - **Append the short SHA when a step lands.** Flip `- [ ]` to `- [x]` and add ` — abc1234`, the commit that
   landed it. That ties each finished step to a point in history.
 - **Never renumber or delete landed rows.** Step numbers are stable references. Follow-up work becomes new
@@ -178,6 +183,16 @@ flowchart LR
   B --> C[Progress<br/>checkboxes + SHAs]
   C --> D[resume =<br/>first unchecked]
 ```
+
+## Revising a plan
+
+A plan can turn out wrong mid-implementation: an assumption fails, scope grows, fixes pile up.
+`/dx-implement` doesn't patch forward when that happens. It stops and points you back at
+`/dx-plan <change-id>`. On a change that already has a `plan.md`, `/dx-plan` runs in **revise mode**: it
+reads `handoff.md` for why the run stopped, interviews only about the delta, and reworks the pending
+phases. Landed phases and ticked rows stay exactly as they are, never renumbered, and new work gets new
+boxes. A plan with every box ticked has nothing pending, so a follow-up there is a new change via
+`/dx-new`.
 
 ## Conditional phases by `type`
 
@@ -230,10 +245,13 @@ out of the plan's question budget.
   tracked execution in a machine-managed status file. It doesn't. State you can read and edit by hand in
   the plan means there is one artifact to open, diff, and fix — and no second file to drift out of sync
   with reality. Resume and completion are *derived* by scanning the checkboxes, not maintained.
-- **No orchestrator runs the phases.** Nothing loops over the plan executing phases back to back. *You*
-  invoke `/dx-implement` (or `/dx-tdd`) once per phase, review, and decide when to run the next. The plan
-  is a document the implementer reads, not a program a scheduler runs. This is the same anti-ceremony rule
-  the whole workflow follows: skills print a `Next:` suggestion and stop.
+- **The plan is read, not scheduled.** By default `/dx-implement` runs every pending phase in one
+  invocation. It works in a coordinator worktree, takes phases in dependency order (a parallel group
+  runs concurrently), and stops at a red check or a `(user-only)` row. Its only state is the
+  `## Progress` checkboxes, so a stopped run resumes where they say. With `--manual` (and always with
+  `/dx-tdd`) you run one phase per invocation and decide when to run the next. Either way, the skill
+  stops at the plan's end and prints `Next:` rather than starting the review itself. That's the same
+  anti-ceremony rule the whole workflow follows.
 - **The `type` characteristics are encoded, not enforced by a runtime.** A defect's TDD gate or a
   migration's rollback phase is *text in the plan* that the implementer and reviewer honor — not a
   controller that intercepts execution. Fewer moving parts, and the plan stays a plain, readable file.

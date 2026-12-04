@@ -168,7 +168,7 @@ Demoable: a real Google login ends with an authenticated session.
 - [ ] 1.1 Unit tests for the OAuth client config pass
 - [ ] 1.2 `GET /auth/google` redirects with a valid PKCE challenge (integration test)
 #### Manual
-- [ ] 1.3 (user-only) Hitting /auth/google in a browser reaches Google's consent screen
+- [ ] 1.3 (agent-runnable) Headless smoke: `GET /auth/google` in a browser reaches Google's consent screen
 
 ### Phase 2: Callback + session
 #### Automated
@@ -180,7 +180,9 @@ Demoable: a real Google login ends with an authenticated session.
 
 Each phase is a **vertical slice** — something demoable end to end, not a horizontal "all the routes,
 then all the tests" layer. `## Progress` is the execution single source of truth: `dx-implement` will
-resume from the first `- [ ]` and flip boxes as work lands. For why plans are shaped this way, see
+resume from the first `- [ ]` and flip boxes as work lands. The one check that needs your eyes, 2.3, sits
+in the final phase, so implementation never stops mid-plan to wait on you; Phase 1's browser check is a
+headless smoke check the agent runs itself. For why plans are shaped this way, see
 [the plan and its slices](../explanation/plan-and-slices.md); for why the interview front-loads framing
 when no `frame.md` exists, see [handoff scaling](../explanation/handoff-scaling.md).
 
@@ -201,7 +203,8 @@ first `- [ ]` in `## Progress`, does that phase, verifies it, and commits. Run i
 > `- [ ]` is `1.1`, so **Phase 1** is its target. It builds the OAuth client config and the
 > `GET /auth/google` start route, following the plan's **Standards to apply** and **Priors & gotchas**.
 > It runs the phase's `#### Automated` checks; each one that genuinely passes flips `- [ ]` to `- [x]`.
-> (`#### Manual` rows labelled `(agent-runnable)` it runs itself; `(user-only)` ones wait for you.) It commits the phase as one Conventional Commit —
+> It runs the `(agent-runnable)` smoke check 1.3 itself and ticks it on evidence (`(user-only)` rows wait
+> for you). It commits the phase as one Conventional Commit —
 > `feat(oauth-login): OAuth service + start route (p1)` — then appends that commit's short SHA to every
 > row that landed. More phases remain, so it prints:
 >
@@ -209,7 +212,7 @@ first `- [ ]` in `## Progress`, does that phase, verifies it, and commits. Run i
 > Next: /dx-implement oauth-login            # more phases remain — runs the next one
 > ```
 
-Progress after Phase 1 — the automated boxes are ticked and SHA-stamped, the manual box still awaits you:
+Progress after Phase 1 — every box is ticked and SHA-stamped:
 
 ```markdown
 ### Phase 1: OAuth service + start route
@@ -217,7 +220,7 @@ Progress after Phase 1 — the automated boxes are ticked and SHA-stamped, the m
 - [x] 1.1 Unit tests for the OAuth client config pass — a1b2c3d
 - [x] 1.2 `GET /auth/google` redirects with a valid PKCE challenge (integration test) — a1b2c3d
 #### Manual
-- [ ] 1.3 (user-only) Hitting /auth/google in a browser reaches Google's consent screen
+- [x] 1.3 (agent-runnable) Headless smoke: `GET /auth/google` in a browser reaches Google's consent screen — a1b2c3d
 ```
 
 Nothing chained. You run the command again to do the next phase:
@@ -226,11 +229,12 @@ Nothing chained. You run the command again to do the next phase:
 /dx-implement oauth-login --manual
 ```
 
-> **dx-implement** resumes at the first remaining `- [ ]` — Phase 1's manual box `1.3`, which you
-> confirm, and then **Phase 2**. It adds the callback route, the code exchange, the verified-email
-> match, and session issuance, flips Phase 2's automated boxes, and commits
-> `feat(oauth-login): Callback + session (p2)`. With every box now `- [x]`, it sets `change.md` to
-> `status: implemented` and prints:
+> **dx-implement** resumes at the first remaining `- [ ]` — `2.1`, so **Phase 2**. It adds the callback
+> route, the code exchange, the verified-email match, and session issuance, flips Phase 2's automated
+> boxes, and commits `feat(oauth-login): Callback + session (p2)`. Then it stops at `2.3`, the
+> `(user-only)` row, and asks you to sign in with Google yourself. You confirm it works; on your bare
+> say-so it ticks the row with ` — ticked on say-so`. With every box now `- [x]`, it sets `change.md`
+> to `status: implemented` and prints:
 >
 > ```text
 > Next: /dx-review implementation oauth-login   # all phases done

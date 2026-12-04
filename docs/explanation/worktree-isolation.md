@@ -1,6 +1,6 @@
 # Understanding worktree isolation
 
-`/dx-implement` in auto mode does not edit your checkout. It builds the change in a separate [git worktree](https://git-scm.com/docs/git-worktree) and only moves your branch forward when everything is green. This page explains why, how the pieces fit together, and the one trade-off you accept for it.
+`/dx-implement` in auto mode does not edit your checkout. It builds the change in a separate [git worktree](https://git-scm.com/docs/git-worktree) and only moves your branch forward when everything is green, or when a check needs you to look at the running app. This page explains why, how the pieces fit together, and the one trade-off you accept for it.
 
 ## Why worktrees
 
@@ -23,14 +23,19 @@ flowchart TD
   P1 -->|merge in dependency order| C
   P2 -->|merge in dependency order| C
   C -->|integration phase on merged tree| C
+  C -->|user-only row: ff-only handover| U
   C -->|success: fast-forward| U
 ```
 
 - **Start check.** Before anything else, `/dx-implement` (and `/dx-tdd`) resolve the work branch and commit the change's `context/` files. The work branch is your current non-default branch, a branch you name, or a question when you are on the default branch. dx- never picks a name for you.
-- **Coordinator worktree.** `.worktrees/<change-id>`, on a scratch branch `<work-branch>--wt` cut from your work branch. It needs its own branch because git allows a branch in only one worktree and your checkout already holds the work branch. Serial phases run here, one subagent each.
+- **Coordinator worktree.** `.worktrees/<change-id>`, on a scratch branch `<work-branch>--wt` cut from your work branch. It needs its own branch because git allows a branch in only one worktree and your checkout already holds the work branch. Serial phases run here, one implementer subagent each.
 - **Phase worktrees.** Only phases that run concurrently get their own: sibling folders `.worktrees/<change-id>--p<N>` on branches `<work-branch>--p<N>`, branched from the coordinator's HEAD. They are never nested inside the coordinator's folder.
 - **Merge-back.** When a group finishes, the coordinator commits each member and merges them in dependency order. On a conflict a resolver agent may edit only the conflicted files, and the group's checks must pass afterward. Otherwise the in-progress merge is aborted and the run stops.
-- **Finish.** The work branch is fast-forwarded to the coordinator's HEAD. If it moved since the worktree was cut, for example because you committed, the run stops and leaves the merge or rebase to you. Nothing is forced.
+- **Verifier.** The coordinator never runs checks itself. After each implementer returns, and for an integration phase, a fresh `general-purpose` verifier subagent re-runs the phase's Automated rows (`(isolated)` in the phase's worktree, `(integrated)` on the coordinator's tree) and its `(agent-runnable)` Manual rows, and reports evidence per row. The coordinator ticks only the rows with evidence, then commits. An implementer never grades its own work.
+- **Handover.** At a `(user-only)` row, which a plan keeps in its final phase, the coordinator fast-forwards your work branch in the main checkout (`git merge --ff-only <work-branch>--wt`) and asks you to run the app there, never from `.worktrees/`. You test in the checkout your editor, ports and env files already point at. If the fast-forward fails, for example because you committed on the work branch meanwhile, the run stops and says so.
+- **Finish.** The work branch is fast-forwarded to the coordinator's HEAD. The guard is an ancestry check: if the work branch can't fast-forward to that HEAD (it isn't an ancestor, for example because you committed on it), the run stops and leaves the merge or rebase to you. A handover fast-forward leaves the work branch an ancestor, so it passes with no special case. Nothing is forced.
+
+The coordinator never implements in your checkout. It touches the main checkout only to fast-forward the work branch (handover and Finish) and to write `context/`.
 
 `context/` stays in your main checkout. The coordinator is its only writer: it ticks Progress, appends subagent notes to `handoff.md` and makes the commits. Subagents read `plan.md` and friends from the main-checkout path, because a worktree's committed copy of `context/` goes stale as Progress is edited.
 
@@ -47,7 +52,7 @@ Each worktree gets its own dependency install from the lockfile, skipped when no
 
 ## Keep on stop, clean on success
 
-Any red check, conflict, install failure or moved branch stops the run, and a stop **keeps everything**: every worktree, every scratch branch, every box unticked. Nothing is reverted, which is the workflow's never-auto-rollback principle applied to merges too. Re-running `/dx-implement <change-id>` reattaches to the kept coordinator worktree, cross-checks the last SHA recorded in Progress against its log, and resumes.
+Any red check, conflict, install failure or work branch that can't fast-forward stops the run, and a stop **keeps everything**: every worktree, every scratch branch, every box unticked. Nothing is reverted, which is the workflow's never-auto-rollback principle applied to merges too. Re-running `/dx-implement <change-id>` reattaches to the kept coordinator worktree, cross-checks the last SHA recorded in Progress against its log, and resumes.
 
 Only a full success removes `.worktrees/<change-id>*` and deletes the scratch branches. Your work branch stays, and its commits are the result.
 

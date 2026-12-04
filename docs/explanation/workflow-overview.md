@@ -81,7 +81,7 @@ Named in order: `/dx-init` (once per project) → `/dx-new` → `/dx-research?` 
 `/dx-plan` → `/dx-review plan?` → `/dx-review-triage?` → `/dx-implement` or `/dx-tdd` →
 `/dx-review implementation` → `/dx-review-triage?` → `/dx-archive`.
 
-- **`/dx-init`** scaffolds `context/`, seeds the review Policies, writes a managed dx- pointer block into your `AGENTS.md` or `CLAUDE.md`, and git-ignores `.worktrees/`. You run it once.
+- **`/dx-init`** scaffolds `context/`, seeds the review Policies, writes the default **Workflow Practices** into a managed block of your `AGENTS.md` or `CLAUDE.md` (asking which model and effort each subagent tier uses), and git-ignores `.worktrees/`. You run it once; a re-run compares the block with the current defaults and asks before changing anything. See [workflow practices](workflow-practices.md).
 - **`/dx-new`** is the universal entry point. It creates the container for a piece of work and
   routes between the two levels (see below). `/dx-brainstorm` can run *before* `/dx-new`, when it
   isn't yet decided that the idea is worth building at all — concluding "build nothing" is a
@@ -142,6 +142,11 @@ Exactly **two** skills are **model-invoked** — they fire on their own when the
 These two earn their ambient cost because their value depends on catching the moment — you
 shouldn't have to remember to invoke a debugging discipline the instant you hit a bug. Everything
 else waits for you to ask.
+
+One thing *is* always loaded: the Workflow Practices block `/dx-init` writes into your agent
+instructions file. It holds only the few rules that must hold in every session, dx skill or not, such
+as where to record a correction and which model tier a subagent gets. Why that is the one exception:
+[workflow practices](workflow-practices.md).
 
 ## What was deliberately left out
 
